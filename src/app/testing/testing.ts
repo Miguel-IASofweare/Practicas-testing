@@ -17,7 +17,11 @@ function Subtraction (number1:number, number2:number){
 }
 
 function Division (number1:number, number2:number){
-  return number1/number2;
+  if (number2 == 0){
+    return console.log("Error: You can't divide by 0");
+  } else {
+    return number1/number2
+  }
 }
 
 function Multiplication (number1:number, number2:number){
