@@ -7,3 +7,7 @@ import { Component } from '@angular/core';
   templateUrl: './testing.html',
 })
 export class Testing {}
+
+function Sum (number1:number, number2:number){
+  return number1 + number2;
+}
