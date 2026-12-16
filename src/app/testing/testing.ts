@@ -1,4 +1,3 @@
-import { NodeWithI18n } from '@angular/compiler';
 import { Component } from '@angular/core';
 
 @Component({
@@ -9,36 +8,36 @@ import { Component } from '@angular/core';
 })
 export class Testing {}
 
-function Sum (number1:number, number2:number): number{
+export function Sum (number1:number, number2:number): number{
   return number1+number2;
 }
 
-function Subtraction (number1:number, number2:number): number{
+export function Subtraction (number1:number, number2:number): number{
   return number1-number2;
 }
 
-function Division (number1:number, number2:number): number{
+ export function Division (number1:number, number2:number): number{
   if (number2 === 0){
     throw new Error("You can't divide by 0");
   }
   return number1/number2;
 }
 
-function Multiplication (number1:number, number2:number): number{
+export function Multiplication (number1:number, number2:number): number{
   return number1*number2;
 }
 
-function PowerUp (number1:number, number2:number): number {
+export function PowerUp (number1:number, number2:number): number {
   return number1**number2;
 }
 
 interface InsurancePolicy {
 
-  name:String;
-  address:String;
+  name:string;
+  address:string;
   StartDate:Date;
   EndDate:Date;
-  TypeInsurance:String
+  TypeInsurance:string
 
 }
 
