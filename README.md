@@ -1,60 +1,183 @@
-# MiProyectoAngular
+# Practicas-testing
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+this proyect has a objetive is practice the correct way to tester.
 
-## Development server
+##### Code tools
 
-To start a local development server, run:
+- TypeScript
+- Node.js
+- npm
+- Git
+- Vitets
+- ESLint y Prettier
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+##### Installation and Execution
 
-## Code scaffolding
+###### 1. Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Before you begin, ensure that you have the following tools installed:
 
-```bash
-ng generate component component-name
-```
+- Node.js
+- npm
+- Git
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+To verify that they are installed correctly, run:
 
 ```bash
-ng build
+node -v
+npm -v
+git --version
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+###### 2. Clone the repository
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Clone the repository using the following command:
 
 ```bash
-ng test
+git clone REPOSITORY_URL
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Navigate to the project folder:
 
 ```bash
-ng e2e
+cd project-name
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+###### 3. Install dependencies
 
-## Additional Resources
+Install the dependencies defined in the `package.json` file:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-"# Practicas-testing" 
+```bash
+npm install
+```
+
+###### 4. Compile TypeScript
+
+To compile the TypeScript files into JavaScript, run:
+
+```bash
+npx tsc
+```
+
+To enable automatic compilation when saving changes:
+
+```bash
+npx tsc --watch
+```
+
+###### 5. Run the project
+
+Once the project has been compiled, run the generated JavaScript file:
+
+```bash
+node dist/index.js
+```
+
+**Note:** The path may vary depending on the configuration 
+in the `tsconfig.json` file.
+
+###### 6. Run unit tests
+
+To run all unit tests using Vitest:
+
+```bash
+npx vitest run
+```
+
+To run the tests in
+
+---
+
+##### 6. Exercises Completed
+
+During the first week of training, practical activities were carried out, focusing on the fundamentals of TypeScript, Git usage, unit testing, and programming best practices.
+
+###### Day 1: Development Environment Setup
+- Installation and configuration of Node.js and npm.
+- Setting up the TypeScript project.
+- Creating the `tsconfig.json` file.
+- Initializing and configuring the Git repository.
+- Creating branches and making commits.
+
+###### Day 2: TypeScript Fundamentals
+- Declaring variables using `let` and `const`.
+- Implementing primitive data types.
+- Applying type inference.
+- Creating functions with typed parameters and return values.
+- Working on practical exercises involving functions.
+
+###### Day 3: Data Modeling
+- Creating and using interfaces.
+- Defining custom types using `type`.
+- Implementing union types.
+- Using optional and read-only properties.
+- Modeling objects using interfaces and types.
+
+###### Day 4: Unit Testing
+- Introduction to unit testing.
+- Running tests using Vitest.
+- Identifying successful and failed test cases.
+- Interpreting test errors.
+- Verifying the behavior of implemented functions.
+
+###### Day 5: Code Quality
+- Applying programming best practices.
+- Reviewing naming conventions.
+- Analyzing code using ESLint.
+- Verifying formatting using Prettier.
+- Organizing and improving the project structure.
+
+---
+
+##### 7. Unit Testing
+
+During the first week, Vitest was used to execute unit tests and verify the behavior of the functions developed. ### Running Tests
+
+To run the unit tests, use the following command:
+
+```bash
+npx vitest run
+```
+
+To run the tests in watch mode:
+
+```bash
+npx vitest
+```
+
+###### Test Results
+
+The results obtained during execution were:
+
+- **Total tests run:** [Quantity]
+- **Passed tests:** [Quantity]
+- **Failed tests:** [Quantity]
+
+###### Verification
+
+Tests make it possible to verify that functions produce the expected results and to identify potential errors in their implementation.
+
+---
+
+##### 8. Key Takeaways
+
+During the first week of training, foundational knowledge of TypeScript and the tools used in software development was strengthened.
+
+Key takeaways included:
+
+- Understanding how TypeScript works and how it compiles into JavaScript.
+- Using variables, data types, and type inference.
+- Implementing functions with typed parameters and return values.
+- Creating interfaces and custom types to represent data structures.
+- Understanding the importance of static typing for error prevention.
+- Basic use of Git for version control.
+- Understanding the purpose and function of unit tests.
+- Running and interpreting tests using Vitest.
+- Applying best practices to improve code readability and organization.
+- Recognizing the importance of ESLint and Prettier for maintaining consistent code.
+
+###### Conclusion
+
+The first week established the necessary foundation for developing applications with TypeScript, provided an understanding of the importance of typing, and introduced unit testing and code quality tools.
