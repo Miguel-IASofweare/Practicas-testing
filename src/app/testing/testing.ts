@@ -37,7 +37,23 @@ interface InsurancePolicy {
   address:string;
   StartDate:Date;
   EndDate:Date;
-  TypeInsurance:string
+  TypeInsurance:string;
+  state: boolean;
 
 }
 
+const Insurance_type1 : InsurancePolicy = {
+  name: "Ias-industreis",
+  address: "carra 0 # 0-0",
+  StartDate: new Date("2026-12-12"),
+  EndDate: new Date("2027-12-12"),
+  TypeInsurance: "Insurance-car",
+  state: true
+};
+
+function view_name(Insurance_type1: InsurancePolicy): void{
+
+  console.log(Insurance_type1.name);
+
+}
+view_name(Insurance_type1);
