@@ -1,50 +1,96 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { InsuranceS, Insurance } from './insurance-s';
+import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+
+import { InsuranceS } from './insurance-s';
+import { InsuranceApi } from '../services/insurance-api';
 
 describe('InsuranceS', () => {
+
   let component: InsuranceS;
   let fixture: ComponentFixture<InsuranceS>;
 
+  const mockUsers = [
+    {
+      id: 1,
+      name: 'Miguel',
+      email: 'miguel@example.com'
+    }
+  ];
+
+  const mockInsuranceApi = {
+    getUsers: vi.fn()
+  };
+
   beforeEach(async () => {
+
+    vi.clearAllMocks();
+
+    mockInsuranceApi.getUsers.mockResolvedValue(mockUsers);
+
     await TestBed.configureTestingModule({
       imports: [InsuranceS],
+      providers: [
+        {
+          provide: InsuranceApi,
+          useValue: mockInsuranceApi
+        }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(InsuranceS);
     component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create the component', () => {
     expect(component).toBeTruthy();
   });
-});
 
-describe('Insurance', () => {
+  it('should load users successfully', async () => {
 
-  it('should calculate a 10% discount correctly', () => {
+    fixture.detectChanges();
 
-    // ARRANGE (Preparar)
-    const insurance = new Insurance(
-      'Ias-industries',
-      'Medellin',
-      new Date(2026, 11, 12),
-      new Date(2027, 11, 12),
-      'Insurance-car',
-      true,
-      100000
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(mockInsuranceApi.getUsers).toHaveBeenCalledTimes(1);
+
+    expect(component.users).toEqual(mockUsers);
+
+    expect(component.loading).toBe(false);
+
+    expect(component.error).toBe('');
+  });
+
+  it('should display users in HTML', async () => {
+
+    fixture.detectChanges();
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const html: HTMLElement = fixture.nativeElement;
+
+    expect(html.textContent).toContain('Miguel');
+    expect(html.textContent).toContain('miguel@example.com');
+  });
+
+  it('should display an error when API fails', async () => {
+
+    mockInsuranceApi.getUsers.mockRejectedValue(
+      new Error('API unavailable')
     );
 
-    // ACT (Actuar)
-    const result = insurance.calculateDiscount();
+    fixture.detectChanges();
 
-    // ASSERT (Verificar)
-    expect(result).toBe(10000);
+    await fixture.whenStable();
+    fixture.detectChanges();
 
-    const result2 = insurance.calculateFinalPrice();
+    const html: HTMLElement = fixture.nativeElement;
 
-    expect(result2).toBe(90000)
+    expect(component.error).toBe('Error loading users');
+    expect(component.loading).toBe(false);
 
+    expect(html.textContent).toContain('Error loading users');
   });
 
 });
