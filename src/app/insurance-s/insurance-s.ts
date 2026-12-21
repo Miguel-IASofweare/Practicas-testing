@@ -25,7 +25,7 @@ interface InsurancePolicy {
  * Represents an insurance policy with its information and price.
  * Implements the InsurancePolicy interface.
  */
-class Insurance implements InsurancePolicy {
+export class Insurance implements InsurancePolicy {
   readonly name: string;
   readonly address: string;
   readonly StartDate: Date;
