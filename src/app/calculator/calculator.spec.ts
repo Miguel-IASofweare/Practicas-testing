@@ -1,13 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Testing, Sum, Subtraction, Division, Multiplication, PowerUp } from './testing';
+import { Calculator, Sum, Subtraction, Division, Multiplication, PowerUp } from './calculator';
 
-/**
- * Unit tests for arithmetic operations and the Testing component.
- */
-describe('Testing', () => {
-  let component: Testing;
-  let fixture: ComponentFixture<Testing>;
+describe('Calculator', () => {
+  let component: Calculator;
+  let fixture: ComponentFixture<Calculator>;
 
+  
   /**
    * Tests basic arithmetic operations.
    */
@@ -118,23 +116,18 @@ describe('Testing', () => {
     });
   });
 
-  /**
-   * Sets up the Testing component before each component test.
-   */
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Testing],
+      imports: [Calculator],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Testing);
+    fixture = TestBed.createComponent(Calculator);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
 
-  /**
-   * Verifies that the Testing component is created successfully.
-   */
-  it('should create the component', () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 });
