@@ -5,7 +5,6 @@ describe('Calculator', () => {
   let component: Calculator;
   let fixture: ComponentFixture<Calculator>;
 
-  
   /**
    * Tests basic arithmetic operations.
    */
@@ -115,7 +114,6 @@ describe('Calculator', () => {
       });
     });
   });
-
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

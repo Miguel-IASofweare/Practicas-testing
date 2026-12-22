@@ -5,20 +5,18 @@ import { InsuranceApi } from './insurance-api';
 vi.stubGlobal('fetch', vi.fn());
 
 describe('Insurance API Mock', () => {
-
   it('should return mocked users', async () => {
-
     const mockUsers = [
       {
         id: 1,
         name: 'Miguel',
-        email: 'miguel@example.com'
-      }
+        email: 'miguel@example.com',
+      },
     ];
 
     vi.mocked(fetch).mockResolvedValue({
       ok: true,
-      json: async () => mockUsers
+      json: async () => mockUsers,
     } as Response);
 
     const service = new InsuranceApi();
@@ -28,5 +26,4 @@ describe('Insurance API Mock', () => {
     expect(users).toEqual(mockUsers);
     expect(fetch).toHaveBeenCalled();
   });
-
 });

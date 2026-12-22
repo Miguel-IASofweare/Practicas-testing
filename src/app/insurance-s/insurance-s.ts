@@ -9,7 +9,6 @@ import { InsuranceApi } from '../services/insurance-api';
   styleUrl: './insurance-s.scss',
 })
 export class InsuranceS implements OnInit {
-
   private readonly insuranceApi = inject(InsuranceApi);
 
   users: User[] = [];
@@ -32,11 +31,9 @@ export class InsuranceS implements OnInit {
       this.error = '';
 
       this.users = await this.insuranceApi.getUsers();
-
     } catch (error) {
       this.error = 'Error loading users';
       console.error(error);
-
     } finally {
       this.loading = false;
     }

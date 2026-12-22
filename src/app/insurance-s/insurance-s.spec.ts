@@ -5,7 +5,6 @@ import { InsuranceS } from './insurance-s';
 import { InsuranceApi } from '../services/insurance-api';
 
 describe('InsuranceS', () => {
-
   let component: InsuranceS;
   let fixture: ComponentFixture<InsuranceS>;
 
@@ -13,16 +12,15 @@ describe('InsuranceS', () => {
     {
       id: 1,
       name: 'Miguel',
-      email: 'miguel@example.com'
-    }
+      email: 'miguel@example.com',
+    },
   ];
 
   const mockInsuranceApi = {
-    getUsers: vi.fn()
+    getUsers: vi.fn(),
   };
 
   beforeEach(async () => {
-
     vi.clearAllMocks();
 
     mockInsuranceApi.getUsers.mockResolvedValue(mockUsers);
@@ -32,9 +30,9 @@ describe('InsuranceS', () => {
       providers: [
         {
           provide: InsuranceApi,
-          useValue: mockInsuranceApi
-        }
-      ]
+          useValue: mockInsuranceApi,
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(InsuranceS);
@@ -46,7 +44,6 @@ describe('InsuranceS', () => {
   });
 
   it('should load users successfully', async () => {
-
     fixture.detectChanges();
 
     await fixture.whenStable();
@@ -62,7 +59,6 @@ describe('InsuranceS', () => {
   });
 
   it('should display users in HTML', async () => {
-
     fixture.detectChanges();
 
     await fixture.whenStable();
@@ -75,10 +71,7 @@ describe('InsuranceS', () => {
   });
 
   it('should display an error when API fails', async () => {
-
-    mockInsuranceApi.getUsers.mockRejectedValue(
-      new Error('API unavailable')
-    );
+    mockInsuranceApi.getUsers.mockRejectedValue(new Error('API unavailable'));
 
     fixture.detectChanges();
 
@@ -92,5 +85,4 @@ describe('InsuranceS', () => {
 
     expect(html.textContent).toContain('Error loading users');
   });
-
 });

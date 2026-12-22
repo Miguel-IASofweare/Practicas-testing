@@ -9,11 +9,9 @@
 }
 
 @if (!loading && !error) {
-
   <h3>Registered users</h3>
 
   @for (user of users; track user.id) {
-
     <div>
       <h4>{{ user.name }}</h4>
 
@@ -21,9 +19,8 @@
 
       <p>Email: {{ user.email }}</p>
 
-      <hr>
+      <hr />
     </div>
-
   } @empty {
     <p>No users found.</p>
   }
