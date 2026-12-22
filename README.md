@@ -67,6 +67,22 @@ To enable automatic compilation when saving changes:
 npx tsc --watch
 ```
 
+## Week 4 - Insurance System
+
+During this week, the insurance system was improved by implementing:
+
+- Insurance models and business rules.
+- Insurance price and date validation.
+- SQLite tariff queries.
+- Unit tests with Vitest.
+- Simulated API integration.
+- API error handling.
+- Validation of external API responses.
+- Diagnostic documentation.
+- Known risks documentation.
+
+### Run tests
+
 ###### 5. Run the project
 
 Once the project has been compiled, run the generated JavaScript file:
