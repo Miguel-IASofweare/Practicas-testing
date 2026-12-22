@@ -62,6 +62,8 @@ describe('InsuranceS', () => {
     fixture.detectChanges();
 
     await fixture.whenStable();
+
+    fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
 
     const html: HTMLElement = fixture.nativeElement;
@@ -76,6 +78,8 @@ describe('InsuranceS', () => {
     fixture.detectChanges();
 
     await fixture.whenStable();
+
+    fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
 
     const html: HTMLElement = fixture.nativeElement;
