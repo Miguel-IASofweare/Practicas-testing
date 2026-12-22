@@ -1,1 +1,27 @@
-<p>insurance-s works!</p>
+<h2>Insurance Clients</h2>
+
+@if (loading) {
+  <p>Loading users...</p>
+}
+
+@if (error) {
+  <p>{{ error }}</p>
+}
+
+@if (!loading && !error) {
+  <h3>Registered users</h3>
+
+  @for (user of users; track user.id) {
+    <div>
+      <h4>{{ user.name }}</h4>
+
+      <p>ID: {{ user.id }}</p>
+
+      <p>Email: {{ user.email }}</p>
+
+      <hr />
+    </div>
+  } @empty {
+    <p>No users found.</p>
+  }
+}
